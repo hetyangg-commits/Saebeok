@@ -1,0 +1,95 @@
+/* ════ album.css — 앨범 탐색 페이지 전용 ════ */
+
+body { background:#0d1b2e; }
+
+.ap-hero {
+  position:relative; overflow:hidden;
+  height:320px; display:flex; align-items:flex-end;
+  padding:0 64px 44px;
+  margin-top:62px;
+}
+.ap-hero-bg {
+  position:absolute; inset:0;
+  background-size:cover; background-position:center;
+  filter:blur(20px) brightness(.42) saturate(1.5);
+  transform:scale(1.08);
+}
+.ap-hero-content { position:relative; z-index:2; display:flex; align-items:flex-end; gap:32px; }
+.ap-hero-cover { width:160px; height:160px; border-radius:16px; overflow:hidden; box-shadow:0 24px 64px rgba(0,0,0,.75); flex-shrink:0; }
+.ap-hero-cover img { width:100%; height:100%; object-fit:cover; display:block; }
+.ap-hero-label { font-size:10px; letter-spacing:.35em; color:rgba(255,255,255,.45); text-transform:uppercase; margin-bottom:8px; }
+.ap-hero-title { font-size:44px; font-weight:800; color:#fff; line-height:1.1; margin-bottom:6px; }
+.ap-hero-meta { font-size:13px; color:rgba(255,255,255,.5); margin-bottom:14px; }
+.ap-hero-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.ap-hero-tag { padding:4px 13px; border-radius:20px; font-size:11px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); color:rgba(255,255,255,.75); }
+.ap-play-all { display:flex; gap:12px; align-items:center; }
+.ap-btn-primary { padding:12px 30px; border-radius:50px; background:#ffe84d; border:none; color:#0d1b2e; font-size:13px; font-weight:700; cursor:pointer; transition:transform .2s,box-shadow .2s; letter-spacing:.04em; }
+.ap-btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,232,77,.4); }
+.ap-btn-secondary { padding:11px 24px; border-radius:50px; background:transparent; border:1px solid rgba(255,255,255,.22); color:#fff; font-size:13px; cursor:pointer; transition:border-color .2s,background .2s; }
+.ap-btn-secondary:hover { border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.07); }
+
+/* 탭 */
+.ap-tabs { display:flex; border-bottom:1px solid rgba(255,255,255,.08); padding:0 64px; }
+.ap-tab { padding:15px 26px; font-size:13px; color:rgba(255,255,255,.38); cursor:pointer; border-bottom:2px solid transparent; transition:all .25s; letter-spacing:.04em; }
+.ap-tab.on { color:#ffe84d; border-bottom-color:#ffe84d; }
+.ap-tab:hover { color:rgba(255,255,255,.8); }
+
+/* 섹션 */
+.ap-section { padding:40px 64px 60px; }
+.ap-section-title { font-size:18px; font-weight:700; color:#fff; margin-bottom:24px; display:flex; align-items:center; gap:14px; letter-spacing:.02em; }
+.ap-section-title::after { content:''; flex:1; height:1px; background:rgba(255,255,255,.07); }
+
+/* 트랙 리스트 */
+.ap-tracklist { display:flex; flex-direction:column; gap:2px; }
+.ap-track {
+  display:grid;
+  grid-template-columns:32px 48px 1fr 72px 38px;
+  align-items:center; gap:14px;
+  padding:11px 16px; border-radius:12px;
+  cursor:pointer; transition:background .2s;
+}
+.ap-track:hover { background:rgba(255,255,255,.05); }
+.ap-track.on { background:rgba(255,232,77,.06); }
+.ap-track-num { font-size:13px; color:rgba(255,255,255,.28); text-align:center; font-family:monospace; }
+.ap-track.on .ap-track-num { color:#ffe84d; }
+.ap-track-thumb { width:44px; height:44px; border-radius:8px; overflow:hidden; }
+.ap-track-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.ap-track-title { font-size:13px; color:#fff; font-weight:500; }
+.ap-track.on .ap-track-title { color:#ffe84d; }
+.ap-track-artist { font-size:11px; color:rgba(255,255,255,.32); margin-top:2px; }
+.ap-track-dur { font-size:11px; color:rgba(255,255,255,.3); font-family:monospace; text-align:right; }
+.ap-track-play { width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:#fff; cursor:pointer; font-size:11px; display:flex; align-items:center; justify-content:center; transition:all .25s; }
+.ap-track-play:hover { background:rgba(255,232,77,.2); border-color:#ffe84d; color:#ffe84d; }
+.ap-track.on .ap-track-play { background:rgba(255,232,77,.2); border-color:#ffe84d; color:#ffe84d; }
+
+/* 관련 앨범 */
+.ap-album-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:22px; }
+.ap-album-card { cursor:pointer; transition:transform .3s; }
+.ap-album-card:hover { transform:translateY(-6px); }
+.ap-album-cover { width:100%; aspect-ratio:1/1; border-radius:12px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.4); margin-bottom:10px; transition:box-shadow .3s; }
+.ap-album-card:hover .ap-album-cover { box-shadow:0 16px 40px rgba(0,0,0,.65); }
+.ap-album-cover img { width:100%; height:100%; object-fit:cover; display:block; }
+.ap-album-name { font-size:13px; font-weight:600; color:#fff; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ap-album-year { font-size:11px; color:rgba(255,255,255,.35); }
+
+/* 아티스트 카드 */
+.ap-artist-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:18px; padding:28px 32px; display:flex; gap:28px; align-items:flex-start; }
+.ap-artist-avatar { width:86px; height:86px; border-radius:50%; overflow:hidden; flex-shrink:0; box-shadow:0 8px 28px rgba(0,0,0,.55); }
+.ap-artist-avatar img { width:100%; height:100%; object-fit:cover; }
+.ap-artist-name { font-size:22px; font-weight:700; color:#fff; margin-bottom:4px; }
+.ap-artist-genre { font-size:12px; color:#ffe84d; letter-spacing:.08em; margin-bottom:12px; }
+.ap-artist-desc { font-size:13px; color:rgba(255,255,255,.55); line-height:1.85; }
+.ap-artist-stats { display:flex; gap:28px; margin-top:16px; }
+.ap-artist-stat .sn { font-size:22px; font-weight:700; color:#fff; line-height:1; }
+.ap-artist-stat .sl { font-size:10px; color:rgba(255,255,255,.3); margin-top:3px; letter-spacing:.1em; }
+
+
+/* 파티클 공통 */
+
+
+  100% { opacity: 0; transform: translate(calc(-50% + var(--vx, 0px)), calc(-50% + var(--vy, 0px))) scale(0); }
+}
+
+/* 탑버튼 */
+
+

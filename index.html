@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>새벽서랍</title>
+  <link rel="stylesheet" href="CSS/shared.css">
+  <link rel="stylesheet" href="CSS/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+</head>
+<body>
+
+<canvas id="starCanvas"></canvas>
+
+<!-- ── 헤더 ─────────────────────────────────── -->
+<header class="site-header" id="mainHeader">
+  <a class="logo" href="index.html">새벽서랍</a>
+  <nav>
+    <a onclick="navScrollTo('section-top10')">히트곡</a>
+    <a onclick="navScrollTo('section-album')">최신음악</a>
+    <a onclick="navScrollTo('section-playlist')">플레이리스트</a>
+  </nav>
+  <div class="header-right">
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- 히어로 -->
+<section class="hero" id="hero">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1 class="fade-up">당신의 하루를 위한<br>음악 플레이어</h1>
+    <div class="search-box fade-up delay-1">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input type="text" placeholder="음악 검색하기">
+    </div>
+  </div>
+
+</section>
+
+<!-- TOP10 -->
+<section class="top10" id="section-top10">
+  <h2>TOP10 히트곡</h2>
+  <!-- 장르 버튼: 타이틀 바로 아래 -->
+  <div class="genre-row">
+    <button class="genre-btn">라디오</button>
+    <button class="genre-btn">아티스트</button>
+    <button class="genre-btn">최신음악</button>
+    <button class="genre-btn">효과음</button>
+    <button class="genre-btn active">히트곡</button>
+  </div>
+  <div class="top-card" id="topCard">
+    <div class="song" data-idx="0">
+      <span class="rank">1</span>
+      <div class="song-thumb"><img id="th0" src="" alt="Lemon"></div>
+      <div class="song-info"><p class="song-title">Lemon</p><p class="song-artist">米津玄師</p></div>
+      <div class="song-bar-wrap"><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div></div>
+      <span class="song-duration">4:02</span>
+      <button class="song-play-btn">▶</button>
+    </div>
+    <div class="song" data-idx="1">
+      <span class="rank">2</span>
+      <div class="song-thumb"><img id="th1" src="" alt="Pale Blue"></div>
+      <div class="song-info"><p class="song-title">Pale Blue</p><p class="song-artist">米津玄師</p></div>
+      <div class="song-bar-wrap"><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div></div>
+      <span class="song-duration">5:15</span>
+      <button class="song-play-btn">▶</button>
+    </div>
+    <div class="song" data-idx="2">
+      <span class="rank">3</span>
+      <div class="song-thumb"><img id="th2" src="" alt="LADY"></div>
+      <div class="song-info"><p class="song-title">LADY</p><p class="song-artist">米津玄師</p></div>
+      <div class="song-bar-wrap"><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div></div>
+      <span class="song-duration">3:48</span>
+      <button class="song-play-btn">▶</button>
+    </div>
+    <div class="song" data-idx="3">
+      <span class="rank">4</span>
+      <div class="song-thumb"><img id="th3" src="" alt="Pretender"></div>
+      <div class="song-info"><p class="song-title">Pretender</p><p class="song-artist">Official髭男dism</p></div>
+      <div class="song-bar-wrap"><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div></div>
+      <span class="song-duration">4:22</span>
+      <button class="song-play-btn">▶</button>
+    </div>
+    <div class="song" data-idx="4">
+      <span class="rank">5</span>
+      <div class="song-thumb"><img id="th4" src="" alt="Dried Flower"></div>
+      <div class="song-info"><p class="song-title">Dried Flower</p><p class="song-artist">Yuuri</p></div>
+      <div class="song-bar-wrap"><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div></div>
+      <span class="song-duration">3:38</span>
+      <button class="song-play-btn">▶</button>
+    </div>
+    <div class="song hidden" data-idx="5">
+      <span class="rank">6</span>
+      <div class="song-thumb"><img id="th5" src="" alt="피날레"></div>
+      <div class="song-info"><p class="song-title">피날레</p><p class="song-artist">eill</p></div>
+      <div class="song-bar-wrap"><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div></div>
+      <span class="song-duration">3:52</span>
+      <button class="song-play-btn">▶</button>
+    </div>
+    <div class="song hidden" data-idx="6">
+      <span class="rank">7</span>
+      <div class="song-thumb"><img id="th6" src="" alt="Kirari(반짝)"></div>
+      <div class="song-info"><p class="song-title">Kirari(반짝)</p><p class="song-artist">Fujii Kaze</p></div>
+      <div class="song-bar-wrap"><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div></div>
+      <span class="song-duration">4:00</span>
+      <button class="song-play-btn">▶</button>
+    </div>
+    <div class="song hidden" data-idx="7">
+      <span class="rank">8</span>
+      <div class="song-thumb"><img id="th7" src="" alt="W/X/Y"></div>
+      <div class="song-info"><p class="song-title">W/X/Y</p><p class="song-artist">Tani Yuuki</p></div>
+      <div class="song-bar-wrap"><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div></div>
+      <span class="song-duration">4:06</span>
+      <button class="song-play-btn">▶</button>
+    </div>
+    <div class="song hidden" data-idx="8">
+      <span class="rank">9</span>
+      <div class="song-thumb"><img id="th8" src="" alt="Players"></div>
+      <div class="song-info"><p class="song-title">Players</p><p class="song-artist">Ken Kamikita</p></div>
+      <div class="song-bar-wrap"><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div></div>
+      <span class="song-duration">4:18</span>
+      <button class="song-play-btn">▶</button>
+    </div>
+    <div class="song hidden" data-idx="9">
+      <span class="rank">10</span>
+      <div class="song-thumb"><img id="th9" src="" alt="打上花火"></div>
+      <div class="song-info"><p class="song-title">打上花火</p><p class="song-artist">DAOKO × 米津玄師</p></div>
+      <div class="song-bar-wrap"><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div><div class="song-bar"></div></div>
+      <span class="song-duration">4:32</span>
+      <button class="song-play-btn">▶</button>
+    </div>
+
+  </div><!-- /top-card -->
+
+  <!-- 더보기 버튼 -->
+  <div class="top10-more-wrap">
+    <button class="top10-more-btn" id="moreBtn" onclick="toggleMore()">
+      ▾ 더보기 (6~10위)
+    </button>
+  </div>
+</section>
+
+<!-- 앨범 캐러셀 -->
+<section class="album" id="section-album">
+  <h2>앨범 추천 리스트</h2>
+  <div class="album-wrap">
+    <button class="swiper-btn" id="btnPrev">&#8249;</button>
+    <div class="swiper albumSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide" data-album="0"><img id="sl0" src="" alt="Lemon"><div class="slide-label"><p class="slide-title">Lemon</p><p class="slide-artist">米津玄師</p></div></div>
+        <div class="swiper-slide" data-album="1"><img id="sl1" src="" alt="Azalea"><div class="slide-label"><p class="slide-title">Azalea</p><p class="slide-artist">米津玄師</p></div></div>
+        <div class="swiper-slide" data-album="2"><img id="sl2" src="" alt="Pale Blue"><div class="slide-label"><p class="slide-title">LADY</p><p class="slide-artist">米津玄師</p></div></div>
+        <div class="swiper-slide" data-album="3"><img id="sl3" src="" alt="Flamingo"><div class="slide-label"><p class="slide-title">海の幽霊</p><p class="slide-artist">米津玄師</p></div></div>
+        <div class="swiper-slide" data-album="4"><img id="sl4" src="" alt="LADY"><div class="slide-label"><p class="slide-title">Pale Blue</p><p class="slide-artist">米津玄師</p></div></div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+    <button class="swiper-btn" id="btnNext">&#8250;</button>
+  </div>
+</section>
+
+<!-- 플레이리스트 -->
+<section class="playlist" id="section-playlist">
+  <h2>오늘의 플레이리스트</h2>
+  <div class="playlist-grid">
+    <!-- row 1: T1, T2, T3 -->
+    <a href="album.html?album=0" class="playlist-card featured">
+      <div class="card-img" id="pcard0">
+        <div class="card-hover-overlay"><div class="cho-inner">
+          <div class="cho-count">10 TRACKS</div>
+          <div class="cho-title">감성 제이팝 추천</div>
+          <div class="cho-artist">米津玄師, YUI 외</div>
+          <ul class="cho-tracks"><li>Lemon — 米津玄師</li><li>Pale Blue — 米津玄師</li><li>ピースサイン — 米津玄師</li></ul>
+          <button class="cho-play-btn">▶ 지금 재생</button>
+        </div></div>
+      </div>
+      <div class="text"><h3>감성 제이팝 추천</h3><p>새벽 감성에 어울리는 플레이리스트</p></div>
+    </a>
+    <a href="album.html?album=1" class="playlist-card">
+      <div class="card-img" id="pcard1">
+        <div class="card-hover-overlay"><div class="cho-inner">
+          <div class="cho-count">8 TRACKS</div>
+          <div class="cho-title">비 오는 날</div>
+          <div class="cho-artist">Various Artists</div>
+          <ul class="cho-tracks"><li>Azalea — YUI</li><li>灰色と青 — 米津玄師</li><li>Pale Blue — 米津玄師</li></ul>
+          <button class="cho-play-btn">▶ 지금 재생</button>
+        </div></div>
+      </div>
+      <div class="text"><h3>비 오는 날</h3><p>창밖을 보며 듣는 노래</p></div>
+    </a>
+    <a href="album.html?album=2" class="playlist-card">
+      <div class="card-img" id="pcard2">
+        <div class="card-hover-overlay"><div class="cho-inner">
+          <div class="cho-count">6 TRACKS</div>
+          <div class="cho-title">도시의 밤</div>
+          <div class="cho-artist">Various Artists</div>
+          <ul class="cho-tracks"><li>Flamingo — 米津玄師</li><li>KICK BACK — 米津玄師</li><li>LOSER — 米津玄師</li></ul>
+          <button class="cho-play-btn">▶ 지금 재생</button>
+        </div></div>
+      </div>
+      <div class="text"><h3>도시의 밤</h3><p>야경과 어울리는 음악</p></div>
+    </a>
+    <!-- row 2: T4, T5, T6 -->
+    <a href="album.html?album=3" class="playlist-card">
+      <div class="card-img" id="pcard3">
+        <div class="card-hover-overlay"><div class="cho-inner">
+          <div class="cho-count">7 TRACKS</div>
+          <div class="cho-title">운동할 때 듣는 음악</div>
+          <div class="cho-artist">米津玄師, YOASOBI 외</div>
+          <ul class="cho-tracks"><li>KICK BACK — 米津玄師</li><li>Flamingo — 米津玄師</li><li>LOSER — 米津玄師</li></ul>
+          <button class="cho-play-btn">▶ 지금 재생</button>
+        </div></div>
+      </div>
+      <div class="text"><h3>운동할 때 듣는 음악</h3><p>에너지 넘치는 음악 모음</p></div>
+    </a>
+    <a href="album.html?album=4" class="playlist-card">
+      <div class="card-img" id="pcard4">
+        <div class="card-hover-overlay"><div class="cho-inner">
+          <div class="cho-count">9 TRACKS</div>
+          <div class="cho-title">새벽 감성</div>
+          <div class="cho-artist">米津玄師, YUI 외</div>
+          <ul class="cho-tracks"><li>Lemon — 米津玄師</li><li>Azalea — YUI</li><li>Pale Blue — 米津玄師</li></ul>
+          <button class="cho-play-btn">▶ 지금 재생</button>
+        </div></div>
+      </div>
+      <div class="text"><h3>새벽 감성</h3><p>잠 못 드는 밤을 위한 노래</p></div>
+    </a>
+    <a href="album.html?album=0" class="playlist-card">
+      <div class="card-img" id="pcard5">
+        <div class="card-hover-overlay"><div class="cho-inner">
+          <div class="cho-count">6 TRACKS</div>
+          <div class="cho-title">봄 드라이브</div>
+          <div class="cho-artist">米津玄師, YUI 외</div>
+          <ul class="cho-tracks"><li>ピースサイン — 米津玄師</li><li>CHE.R.RY — YUI</li><li>Paprika — 米津玄師</li></ul>
+          <button class="cho-play-btn">▶ 지금 재생</button>
+        </div></div>
+      </div>
+      <div class="text"><h3>봄 드라이브</h3><p>창문 열고 달리고 싶은 날</p></div>
+    </a>
+    <!-- row 3: T7, T8, T9 -->
+    <a href="album.html?album=2" class="playlist-card">
+      <div class="card-img" id="pcard6">
+        <div class="card-hover-overlay"><div class="cho-inner">
+          <div class="cho-count">8 TRACKS</div>
+          <div class="cho-title">감성 발라드</div>
+          <div class="cho-artist">米津玄師, YUI 외</div>
+          <ul class="cho-tracks"><li>Pale Blue — 米津玄師</li><li>灰色と青 — 米津玄師</li><li>Azalea — YUI</li></ul>
+          <button class="cho-play-btn">▶ 지금 재생</button>
+        </div></div>
+      </div>
+      <div class="text"><h3>감성 발라드</h3><p>마음이 먹먹할 때 듣는 노래</p></div>
+    </a>
+    <a href="album.html?album=3" class="playlist-card">
+      <div class="card-img" id="pcard7">
+        <div class="card-hover-overlay"><div class="cho-inner">
+          <div class="cho-count">7 TRACKS</div>
+          <div class="cho-title">여름 감성 팝</div>
+          <div class="cho-artist">米津玄師, YUI 외</div>
+          <ul class="cho-tracks"><li>Paprika — 米津玄師</li><li>LIFE — YUI</li><li>海の幽霊 — 米津玄師</li></ul>
+          <button class="cho-play-btn">▶ 지금 재생</button>
+        </div></div>
+      </div>
+      <div class="text"><h3>여름 감성 팝</h3><p>뜨거운 여름날의 사운드트랙</p></div>
+    </a>
+    <a href="album.html?album=1" class="playlist-card">
+      <div class="card-img" id="pcard8">
+        <div class="card-hover-overlay"><div class="cho-inner">
+          <div class="cho-count">8 TRACKS</div>
+          <div class="cho-title">J-Rock 믹스</div>
+          <div class="cho-artist">YUI, 米津玄師 외</div>
+          <ul class="cho-tracks"><li>Rolling Star — YUI</li><li>KICK BACK — 米津玄師</li><li>again — YUI</li></ul>
+          <button class="cho-play-btn">▶ 지금 재생</button>
+        </div></div>
+      </div>
+      <div class="text"><h3>J-Rock 믹스</h3><p>기타 사운드가 살아있는 모음</p></div>
+    </a>
+  </div>
+</section>
+
+<!-- 푸터 --><!-- ── 공통 푸터 ── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">새벽서랍</span>
+      <p>새벽에 지친 당신 곁에서<br>조용히 흘러가는<br>감성 음악 스트리밍 플랫폼입니다.</p>
+      <div class="footer-social">
+        <a href="#" title="Twitter">&#x1D54F;</a>
+        <a href="#" title="Instagram">&#9711;</a>
+        <a href="#" title="YouTube">&#x25B7;</a>
+        <a href="#" title="Music">&#9835;</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>서비스</h4>
+      <ul>
+        <li><a href="index.html">메인으로</a></li>
+        <li><a href="index.html#section-top10">히트곡 TOP10</a></li>
+        <li><a href="index.html#section-album">앨범 추천</a></li>
+        <li><a href="index.html#section-playlist">플레이리스트</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>회사</h4>
+      <ul>
+        <li><a href="#">소개</a></li>
+        <li><a href="#">채용</a></li>
+        <li><a href="#">파트너십</a></li>
+        <li><a href="#">보도자료</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>고객지원</h4>
+      <ul>
+        <li><a href="#">도움말</a></li>
+        <li><a href="#">문의하기</a></li>
+        <li><a href="#">커뮤니티</a></li>
+        <li><a href="#">앱 다운로드</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 새벽서랍. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">이용약관</a>
+      <a href="#">개인정보처리방침</a>
+      <a href="#">쿠키 설정</a>
+    </div>
+  </div>
+</footer>
+</footer>
+
+<!-- 미니플레이어 -->
+<div
+
+<!-- ── 미니플레이어 (하단 고정, TOP10 이탈 시 슬라이드업) ── -->
+<div id="miniPlayer">
+  <img id="miniThumb" src="" alt="thumb">
+  <div class="mini-info">
+    <div class="mini-title" id="miniTitle">—</div>
+    <div class="mini-artist" id="miniArtist">—</div>
+  </div>
+  <div class="mini-prog-wrap">
+    <div class="mini-prog-track" id="miniProgTrack">
+      <div class="mini-prog-fill" id="miniProgFill"></div>
+    </div>
+    <div class="mini-times"><span id="miniCurT">0:00</span><span id="miniTotT">0:00</span></div>
+  </div>
+  <div class="mini-ctrl">
+    <button class="mini-btn" onclick="miniPrv()"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+    <button class="mini-btn mini-play" id="miniPlayBtn" onclick="miniTogPlay()">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" id="miniPlayIcon"><path d="M5 3l14 9-14 9V3z"/></svg>
+    </button>
+    <button class="mini-btn" onclick="miniNxt()"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6l8.5 6L6 18V6zm9 0h2v12h-2z"/></svg></button>
+  </div>
+  <button class="mini-close" onclick="miniClose()">✕</button>
+</div>
+
+<!-- 오버레이: 메뉴 열릴 때만 보임 (pointer-events:none → show 시 활성) -->
+
+<!-- 오버레이 -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeNav()"></div>
+
+<!-- 사이드 메뉴 -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-header">
+    <span class="mobile-nav-logo">새벽서랍</span>
+    <button class="mobile-nav-close" onclick="closeNav()">✕</button>
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>계정 정보</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M20 12h2M2 12h2M12 20v2M12 2v2"/></svg>설정</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>고객 지원</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>저작권 안내</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12h6M9 16h6M9 8h6M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>이용약관</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>개인정보처리방침</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>앱 정보</a>
+  </nav>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-auth-footer">
+    <button class="mnav-login-btn" onclick="location.href='login.html'">로그인</button>
+    <button class="mnav-free-btn">무료로 시작하기</button>
+  </div>
+  <div class="mobile-nav-version">새벽서랍 v1.0</div>
+</div>
+
+<!-- 커서 점 -->
+<div id="cursor-dot"></div>
+
+<!-- 탑버튼 -->
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">
+  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="JS/shared.js"></script>
+  <script src="JS/ui.js"></script>
+  <script src="JS/index.js"></script>
+
+<!-- 미니플레이어 오디오 -->
+<audio id="miniAudioEl" preload="none"></audio>
+</body>
+</html>

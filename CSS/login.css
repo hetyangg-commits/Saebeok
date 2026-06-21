@@ -1,0 +1,273 @@
+/* ════ login.css — 로그인/회원가입 페이지 전용 ════ */
+
+body { background:#0a1220; }
+
+/* 별 캔버스 */
+#loginStars {
+  position:fixed; top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none; z-index:0;
+}
+
+/* ══════════════════════════════════════════
+   전체 레이아웃: 좌(브랜드) | 우(폼)
+══════════════════════════════════════════ */
+.login-main {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:100vh;
+  margin-top:62px;
+  position:relative; z-index:1;
+}
+
+/* ══════════════════════════════════════════
+   왼쪽 — 브랜드 영역
+══════════════════════════════════════════ */
+.login-brand {
+  display:flex; align-items:center; justify-content:center;
+  padding:60px 64px;
+  background:linear-gradient(145deg, #060e1c 0%, #0c1830 50%, #071525 100%);
+  border-right:1px solid rgba(255,255,255,.06);
+  position:relative; overflow:hidden;
+}
+
+/* 배경 빛 */
+.login-brand::before {
+  content:'';
+  position:absolute; top:-100px; left:-100px;
+  width:500px; height:500px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,232,77,.04) 0%, transparent 70%);
+  pointer-events:none;
+}
+.login-brand::after {
+  content:'';
+  position:absolute; bottom:-80px; right:-80px;
+  width:360px; height:360px; border-radius:50%;
+  background:radial-gradient(circle, rgba(196,132,106,.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+.login-brand-inner {
+  position:relative; z-index:2;
+  max-width:380px;
+}
+
+.lb-logo {
+  font-size:52px; font-weight:700;
+  color:var(--gold); letter-spacing:.12em;
+  margin-bottom:4px;
+  text-shadow:0 0 40px rgba(255,232,77,.3);
+}
+.lb-sub {
+  font-size:11px; letter-spacing:.4em;
+  color:rgba(255,255,255,.28); text-transform:uppercase;
+  margin-bottom:32px;
+}
+.lb-desc {
+  font-size:18px; font-weight:300;
+  color:rgba(255,255,255,.75); line-height:1.75;
+  margin-bottom:48px; letter-spacing:.02em;
+}
+
+/* 특징 리스트 */
+.lb-features { display:flex; flex-direction:column; gap:16px; }
+.lb-feat {
+  display:flex; align-items:center; gap:14px;
+  font-size:14px; color:rgba(255,255,255,.5);
+  letter-spacing:.02em;
+}
+.lb-feat-icon {
+  width:36px; height:36px; border-radius:10px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; flex-shrink:0;
+}
+
+/* ══════════════════════════════════════════
+   오른쪽 — 폼 영역
+══════════════════════════════════════════ */
+.login-form-wrap {
+  display:flex; align-items:center; justify-content:center;
+  padding:60px 48px;
+  background:#070f1e;
+}
+
+.login-card {
+  width:100%; max-width:400px;
+}
+
+/* ── 탭 ── */
+.login-tabs {
+  display:flex; gap:0;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  margin-bottom:32px;
+}
+.ltab {
+  flex:1; padding:12px 0;
+  background:none; border:none;
+  font-size:14px; font-weight:500;
+  color:rgba(255,255,255,.3); letter-spacing:.04em;
+  cursor:pointer; transition:all .25s;
+  border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+}
+.ltab:hover { color:rgba(255,255,255,.65); }
+.ltab.on {
+  color:var(--gold);
+  border-bottom-color:var(--gold);
+}
+
+/* ── 폼 공통 ── */
+.lform {
+  display:flex; flex-direction:column; gap:18px;
+}
+
+.lform-group {
+  display:flex; flex-direction:column; gap:7px;
+}
+.lform-group label {
+  font-size:11px; font-weight:600;
+  color:rgba(255,255,255,.45); letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+/* 입력창 */
+.lform-input-wrap {
+  display:flex; align-items:center; gap:10px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px; padding:13px 16px;
+  transition:border-color .25s, box-shadow .25s;
+}
+.lform-input-wrap:focus-within {
+  border-color:rgba(255,232,77,.4);
+  box-shadow:0 0 0 3px rgba(255,232,77,.07);
+}
+.lform-input-wrap svg {
+  flex-shrink:0; color:rgba(255,255,255,.3);
+  transition:color .25s;
+}
+.lform-input-wrap:focus-within svg { color:var(--gold); }
+.lform-input-wrap input {
+  flex:1; background:none; border:none; outline:none;
+  color:#fff; font-size:14px; letter-spacing:.02em;
+}
+.lform-input-wrap input::placeholder { color:rgba(255,255,255,.22); }
+
+/* 비밀번호 보기 버튼 */
+.pw-toggle {
+  background:none; border:none; padding:0;
+  color:rgba(255,255,255,.3); display:flex;
+  align-items:center; transition:color .2s;
+}
+.pw-toggle:hover { color:rgba(255,255,255,.7); }
+
+/* 비밀번호 강도 */
+.pw-strength {
+  height:3px; background:rgba(255,255,255,.08);
+  border-radius:2px; overflow:hidden; margin-top:6px;
+}
+.pw-strength-bar {
+  height:100%; width:0%; border-radius:2px;
+  transition:width .4s, background .4s;
+}
+.pw-strength-label {
+  font-size:11px; margin-top:4px;
+  letter-spacing:.05em; height:14px;
+}
+
+/* 로그인 유지 + 비밀번호 찾기 */
+.lform-row {
+  display:flex; align-items:center;
+  justify-content:space-between;
+}
+.lform-forgot {
+  font-size:12px; color:rgba(255,255,255,.35);
+  text-decoration:none; transition:color .2s;
+}
+.lform-forgot:hover { color:var(--gold); }
+
+/* 체크박스 */
+.lcheck {
+  display:flex; align-items:flex-start; gap:10px;
+  cursor:pointer;
+}
+.lcheck input[type="checkbox"] {
+  width:16px; height:16px; flex-shrink:0;
+  margin-top:1px; accent-color:var(--gold);
+  cursor:pointer;
+}
+.lcheck span {
+  font-size:13px; color:rgba(255,255,255,.45); line-height:1.5;
+}
+.lcheck span a {
+  color:rgba(255,255,255,.65); text-decoration:underline;
+  text-underline-offset:3px;
+}
+.lcheck span a:hover { color:var(--gold); }
+
+/* ── 메인 버튼 ── */
+.lbtn-primary {
+  width:100%; padding:15px 0;
+  background:var(--gold); border:none; border-radius:12px;
+  color:#0a1220; font-size:15px; font-weight:700;
+  letter-spacing:.06em; cursor:pointer;
+  transition:all .25s;
+  box-shadow:0 4px 20px rgba(255,232,77,.25);
+}
+.lbtn-primary:hover {
+  background:#fff5a0;
+  box-shadow:0 6px 28px rgba(255,232,77,.4);
+  transform:translateY(-1px);
+}
+.lbtn-primary:active { transform:translateY(0); }
+
+/* ── 구분선 ── */
+.lform-divider {
+  display:flex; align-items:center; gap:14px;
+  color:rgba(255,255,255,.2); font-size:12px;
+}
+.lform-divider::before,
+.lform-divider::after {
+  content:''; flex:1; height:1px;
+  background:rgba(255,255,255,.08);
+}
+
+/* ── 소셜 버튼 ── */
+.social-btns { display:flex; flex-direction:column; gap:10px; }
+.social-btn {
+  width:100%; padding:13px 0;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px; color:#fff; font-size:13px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  cursor:pointer; letter-spacing:.03em;
+  transition:all .25s;
+}
+.social-btn:hover {
+  background:rgba(255,255,255,.09);
+  border-color:rgba(255,255,255,.2);
+  transform:translateY(-1px);
+}
+
+/* 회원가입 링크 */
+.lform-signup-link {
+  text-align:center; font-size:13px;
+  color:rgba(255,255,255,.3);
+}
+.lform-signup-link a {
+  color:var(--gold); text-decoration:none;
+  font-weight:600; margin-left:4px;
+  transition:opacity .2s;
+}
+.lform-signup-link a:hover { opacity:.75; }
+
+/* ══════════════════════════════════════════
+   반응형
+══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .login-main { grid-template-columns:1fr; }
+  .login-brand { display:none; }   /* 모바일에서 브랜드 영역 숨김 */
+  .login-form-wrap { padding:40px 24px; }
+}

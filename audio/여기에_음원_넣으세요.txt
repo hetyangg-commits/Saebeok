@@ -1,0 +1,13 @@
+mp3 파일을 이 폴더에 넣으면 됩니다.
+
+파일명:
+  lemon.mp3
+  pale_blue.mp3
+  lady.mp3
+  pretender.mp3
+  dried_flower.mp3
+  finale.mp3
+  kirari.mp3
+  wxy.mp3
+  players.mp3
+  uchiage.mp3

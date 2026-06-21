@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>앨범 — 새벽서랍</title>
+  <link rel="stylesheet" href="CSS/shared.css">
+  <link rel="stylesheet" href="CSS/album.css">
+
+</head>
+<body>
+
+<!-- 헤더 -->
+<header class="site-header" id="apHeader">
+  <a class="logo" href="index.html">새벽서랍</a>
+  <nav>
+    <a href="index.html">홈</a>
+    <a href="index.html#section-top10">히트곡</a>
+    <a href="index.html#section-album">최신음악</a>
+    <a href="index.html#section-playlist">플레이리스트</a>
+  </nav>
+  <div class="header-right">
+    <a class="back-link" href="index.html">← 메인으로</a>
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- 히어로 배너 -->
+<div class="ap-hero" id="apHero">
+  <div class="ap-hero-bg" id="apHeroBg"></div>
+  <div class="ap-hero-content">
+    <div class="ap-hero-cover"><img id="apHeroCover" src="" alt="앨범"></div>
+    <div class="ap-hero-info">
+      <div class="ap-hero-label">ALBUM</div>
+      <div class="ap-hero-title" id="apHeroTitle">—</div>
+      <div class="ap-hero-meta" id="apHeroMeta">—</div>
+      <div class="ap-hero-tags" id="apHeroTags"></div>
+      <div class="ap-play-all">
+        <button class="ap-btn-primary" onclick="goPlaylistAll()">▶ 전체 재생</button>
+        <button class="ap-btn-secondary">+ 내 보관함</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 탭 -->
+<div class="ap-tabs">
+  <div class="ap-tab on" onclick="apTab(this,'tab-tracks')">인기곡</div>
+  <div class="ap-tab" onclick="apTab(this,'tab-albums')">관련 앨범</div>
+  <div class="ap-tab" onclick="apTab(this,'tab-artist')">아티스트</div>
+</div>
+
+<!-- 인기곡 -->
+<div class="ap-section" id="tab-tracks">
+  <div class="ap-section-title">인기곡</div>
+  <div class="ap-tracklist" id="apTrackList"></div>
+</div>
+
+<!-- 관련 앨범 -->
+<div class="ap-section" id="tab-albums" style="display:none;">
+  <div class="ap-section-title">같은 아티스트의 앨범</div>
+  <div class="ap-album-grid" id="apAlbumGrid"></div>
+</div>
+
+<!-- 아티스트 -->
+<div class="ap-section" id="tab-artist" style="display:none;">
+  <div class="ap-section-title">아티스트 소개</div>
+  <div class="ap-artist-card" id="apArtistCard"></div>
+</div>
+
+<!-- 오버레이 -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeNav()"></div>
+
+<!-- 사이드 메뉴 -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-header">
+    <span class="mobile-nav-logo">새벽서랍</span>
+    <button class="mobile-nav-close" onclick="closeNav()">✕</button>
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>계정 정보</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M20 12h2M2 12h2M12 20v2M12 2v2"/></svg>설정</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>고객 지원</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>저작권 안내</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12h6M9 16h6M9 8h6M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>이용약관</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>개인정보처리방침</a>
+    <a href="#"><svg class="mnl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>앱 정보</a>
+  </nav>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-auth-footer">
+    <button class="mnav-login-btn" onclick="location.href='login.html'">로그인</button>
+    <button class="mnav-free-btn">무료로 시작하기</button>
+  </div>
+  <div class="mobile-nav-version">새벽서랍 v1.0</div>
+</div>
+
+<!-- ── 공통 푸터 ── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">새벽서랍</span>
+      <p>새벽에 지친 당신 곁에서<br>조용히 흘러가는<br>감성 음악 스트리밍 플랫폼입니다.</p>
+      <div class="footer-social">
+        <a href="#" title="Twitter">&#x1D54F;</a>
+        <a href="#" title="Instagram">&#9711;</a>
+        <a href="#" title="YouTube">&#x25B7;</a>
+        <a href="#" title="Music">&#9835;</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>서비스</h4>
+      <ul>
+        <li><a href="index.html">메인으로</a></li>
+        <li><a href="index.html#section-top10">히트곡 TOP10</a></li>
+        <li><a href="index.html#section-album">앨범 추천</a></li>
+        <li><a href="index.html#section-playlist">플레이리스트</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>회사</h4>
+      <ul>
+        <li><a href="#">소개</a></li>
+        <li><a href="#">채용</a></li>
+        <li><a href="#">파트너십</a></li>
+        <li><a href="#">보도자료</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>고객지원</h4>
+      <ul>
+        <li><a href="#">도움말</a></li>
+        <li><a href="#">문의하기</a></li>
+        <li><a href="#">커뮤니티</a></li>
+        <li><a href="#">앱 다운로드</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 새벽서랍. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">이용약관</a>
+      <a href="#">개인정보처리방침</a>
+      <a href="#">쿠키 설정</a>
+    </div>
+  </div>
+</footer>
+
+<!-- 커서 점 -->
+<div id="cursor-dot"></div>
+
+<!-- 탑버튼 -->
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">
+  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+  <script src="JS/shared.js"></script>
+  <script src="JS/ui.js"></script>
+  <script src="JS/album.js"></script>
+</body>
+</html>
